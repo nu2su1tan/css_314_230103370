@@ -1,4 +1,3 @@
-"""Task 2: memory bandwidth / cache contention under weak scaling."""
 import hashlib
 import random
 from array import array
@@ -15,7 +14,6 @@ def kernel(worker_id, m):
     buf = array("Q", bytes(8)) * m
     acc = rng.getrandbits(64)
     for _ in range(SWEEPS):
-        # stride is a large random value, wrapped by subtraction
         stride = rng.randrange(m // 3, 2 * m // 3) | 1
         idx = rng.randrange(m)
         for _ in range(m):
