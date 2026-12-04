@@ -1,4 +1,3 @@
-"""Task 1: calibration + embarrassingly parallel quasi-Monte Carlo path integral."""
 import hashlib
 import math
 import random
