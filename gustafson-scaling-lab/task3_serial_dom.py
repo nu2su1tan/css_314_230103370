@@ -1,4 +1,3 @@
-"""Task 3: parallel candidate extraction + centralized serial merge/sort."""
 import hashlib
 import heapq
 
