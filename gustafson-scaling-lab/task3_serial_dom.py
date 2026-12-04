@@ -3,7 +3,6 @@ import heapq
 
 from common import SMOKE, WORKERS, Log, calibrate, machine_seed, pool_trial
 
-# K1 is fixed (it sizes the serial phase); the per-record hash cost is calibrated.
 K1 = max(1000, int(600_000 * SMOKE))
 
 
@@ -15,7 +14,7 @@ def kernel(worker_id, rounds):
         d = seed + i.to_bytes(8, "big")
         for _ in range(rounds):
             d = sha(d).digest()
-        if d[31] & 3:  # local filter: keep ~75 %
+        if d[31] & 3: 
             out.append((int.from_bytes(d[:3], "big"),
                         int.from_bytes(d[3:11], "big"), worker_id, i))
     out.sort()
